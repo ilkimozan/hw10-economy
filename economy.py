@@ -34,4 +34,14 @@ for item in items:
 top(categories, 5)
 print()
 
+print("=== 2. TOP 5 MOST EXPENSIVE ITEMS ===")
+buy_list = []
+for item in items:
+    if item[B] != "NA":
+        buy_list.append((int(item[B]), item[N]))
 
+buy_list.sort(reverse=True)
+for i in range(5):
+    price, name = buy_list[i]
+    print(f"{i + 1}. {name:<35} {price:>10,}")
+print()
