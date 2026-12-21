@@ -45,3 +45,31 @@ for i in range(5):
     price, name = buy_list[i]
     print(f"{i + 1}. {name:<35} {price:>10,}")
 print()
+
+print("=== 3. AVERAGE SELL PER CATEGORY ===")
+sell_totals = {}
+sell_counts = {}
+for item in items:
+    if item[S] != "NA":
+        cat = item[C]
+        price = int(item[S])
+        if cat in sell_totals:
+            sell_totals[cat] += price
+            sell_counts[cat] += 1
+        else:
+            sell_totals[cat] = price
+            sell_counts[cat] = 1
+
+avg_list = []
+for cat in sell_totals:
+    avg = sell_totals[cat] / sell_counts[cat]
+    avg_list.append((avg, cat))
+
+avg_list.sort(reverse=True)
+best_avg, best_cat = avg_list[0]
+worst_avg, worst_cat = avg_list[-1]
+print(f"Most valuable : {best_cat:<25} {best_avg:>10,.1f}")
+print(f"Least valuable: {worst_cat:<25} {worst_avg:>10,.1f}")
+print()
+
+
