@@ -102,4 +102,20 @@ print(f"Most common sell/buy  : {top_ratio:.2f} ({top_ratio_count:,} items)")
 print(f"Average sell/buy      : {avg_ratio:.2f}")
 print()
 
+print("=== 5. UNBUYABLE ITEMS (buy == NA) ===")
+not_buyable = 0
+unbuyable_cats = {}
+for item in items:
+    if item[B] == "NA":
+        not_buyable += 1
+        cat = item[C]
+        if cat in unbuyable_cats:
+            unbuyable_cats[cat] += 1
+        else:
+            unbuyable_cats[cat] = 1
+
+print(f"Total unbuyable: {not_buyable:,} ({not_buyable / len(items) * 100:.1f}%)")
+top(unbuyable_cats, 3)
+print()
+
 
