@@ -72,4 +72,34 @@ print(f"Most valuable : {best_cat:<25} {best_avg:>10,.1f}")
 print(f"Least valuable: {worst_cat:<25} {worst_avg:>10,.1f}")
 print()
 
+print("=== 4. THE SELL / BUY RULE ===")
+both_count = 0
+ratio_total = 0
+ratios = {}
+for item in items:
+    if item[S] != "NA" and item[B] != "NA":
+        sell = int(item[S])
+        buy = int(item[B])
+        if buy > 0:
+            ratio = round(sell / buy, 2)
+            both_count += 1
+            ratio_total += sell / buy
+            if ratio in ratios:
+                ratios[ratio] += 1
+            else:
+                ratios[ratio] = 1
+
+avg_ratio = ratio_total / both_count
+top_ratio = 0
+top_ratio_count = 0
+for r in ratios:
+    if ratios[r] > top_ratio_count:
+        top_ratio = r
+        top_ratio_count = ratios[r]
+
+print(f"Items with both prices: {both_count:,}")
+print(f"Most common sell/buy  : {top_ratio:.2f} ({top_ratio_count:,} items)")
+print(f"Average sell/buy      : {avg_ratio:.2f}")
+print()
+
 
