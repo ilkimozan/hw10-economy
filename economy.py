@@ -118,4 +118,25 @@ print(f"Total unbuyable: {not_buyable:,} ({not_buyable / len(items) * 100:.1f}%)
 top(unbuyable_cats, 3)
 print()
 
+top_cat = ""
+for cat in categories:
+    if top_cat == "" or categories[cat] > categories[top_cat]:
+        top_cat = cat
 
+max_price, max_name = buy_list[0]
+
+print("=" * 42)
+print(f"{'ACNH ECONOMY REPORT':^42}")
+print("=" * 42)
+print(f"{'Total items':<22}{len(items):>20,}")
+print(f"{'Categories':<22}{len(categories):>20,}")
+print("-" * 42)
+print(f"{'Largest category':<22}{top_cat:>20}")
+print(f"{'Most expensive':<22}{max_name[:20]:>20}")
+print(f"{'Highest buy price':<22}{max_price:>20,}")
+print("-" * 42)
+print(f"{'Best avg sell cat':<22}{best_cat:>20}")
+print(f"{'Worst avg sell cat':<22}{worst_cat:>20}")
+print(f"{'Most common ratio':<22}{top_ratio:>20.2f}")
+print(f"{'Unbuyable items':<22}{not_buyable / len(items) * 100:>19.1f}%")
+print("=" * 42)
